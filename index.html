@@ -1,0 +1,1655 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AsuPlus｜資産に、国境という防波堤を。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Shippori+Mincho:wght@400;500;600;700&family=Noto+Serif+JP:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy-deep: #0a1e38;
+  --navy: #142b4c;
+  --navy-light: #1f3d63;
+  --navy-soft: #2d4a6e;
+  --gold: #b8956a;
+  --gold-light: #d4b896;
+  --gold-dark: #8b6f4e;
+  --ivory: #faf7f0;
+  --cream: #ede5d4;
+  --paper: #f5f1e8;
+  --ink: #1a1a1a;
+  --ink-soft: #3a3a3a;
+  --ink-light: #5a5a5a;
+  --line: rgba(184, 149, 106, 0.25);
+  --line-strong: rgba(184, 149, 106, 0.5);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Shippori Mincho', 'Noto Serif JP', serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.95;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.serif-en {
+  font-family: 'Cormorant Garamond', 'Shippori Mincho', serif;
+  letter-spacing: 0.05em;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.container-narrow {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+/* ============ HEADER ============ */
+header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: rgba(10, 30, 56, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 100;
+  padding: 22px 0;
+  border-bottom: 1px solid rgba(184, 149, 106, 0.15);
+  transition: padding 0.3s;
+}
+
+.nav-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: var(--ivory);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-decoration: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.logo .plus {
+  color: var(--gold);
+  font-style: italic;
+}
+
+.logo-tag {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  margin-left: 6px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 38px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--ivory);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  transition: color 0.4s;
+  position: relative;
+  padding: 4px 0;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 0; height: 1px;
+  background: var(--gold);
+  transition: width 0.4s ease;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 10px 24px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: all 0.4s;
+  font-family: 'Shippori Mincho', serif;
+  text-decoration: none;
+}
+
+.nav-cta:hover {
+  background: var(--gold);
+  color: var(--ivory);
+}
+
+/* ============ HERO ============ */
+.hero {
+  min-height: 100vh;
+  background: var(--navy-deep);
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--ivory);
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0.55;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-bg svg {
+  width: 90%;
+  max-width: 1400px;
+  height: auto;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(10, 30, 56, 0.7) 100%);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  padding-top: 80px;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold-light);
+  letter-spacing: 0.4em;
+  font-size: 12px;
+  margin-bottom: 48px;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 1s 0.3s forwards;
+}
+
+.hero-label::before, .hero-label::after {
+  content: '';
+  display: inline-block;
+  width: 40px; height: 1px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(36px, 6vw, 78px);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  margin-bottom: 56px;
+  opacity: 0;
+  animation: fadeUp 1.2s 0.6s forwards;
+}
+
+.hero h1 .line { display: block; }
+.hero h1 .accent {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-light);
+}
+
+.hero-sub {
+  font-size: 16px;
+  max-width: 580px;
+  line-height: 2.4;
+  color: rgba(248, 244, 237, 0.82);
+  margin-bottom: 72px;
+  opacity: 0;
+  animation: fadeUp 1.2s 0.9s forwards;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 48px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(184, 149, 106, 0.25);
+  max-width: 720px;
+  opacity: 0;
+  animation: fadeUp 1.2s 1.2s forwards;
+}
+
+.hero-meta-item {
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+.hero-meta-item strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  color: var(--ivory);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin-top: 8px;
+  text-transform: none;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 0.4em;
+  font-size: 11px;
+  color: var(--gold-light);
+  opacity: 0;
+  animation: fadeUp 1s 1.5s forwards;
+}
+
+.hero-scroll::after {
+  content: '';
+  display: block;
+  width: 1px; height: 40px;
+  background: var(--gold);
+  margin: 12px auto 0;
+  animation: scrollLine 2.5s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0%, 100% { transform: scaleY(1); transform-origin: top; opacity: 0.6; }
+  50% { transform: scaleY(0.4); transform-origin: top; opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ SECTION BASE ============ */
+section {
+  padding: 160px 0;
+  position: relative;
+}
+
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold-dark);
+  letter-spacing: 0.4em;
+  font-size: 12px;
+  margin-bottom: 28px;
+  text-transform: uppercase;
+}
+
+.sec-label::before {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--gold);
+}
+
+.sec-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--gold);
+  margin-left: 4px;
+}
+
+.sec-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--navy-deep);
+  margin-bottom: 36px;
+  letter-spacing: 0.03em;
+}
+
+.sec-title .en-sub {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.4em;
+  color: var(--gold-dark);
+  letter-spacing: 0.3em;
+  font-style: italic;
+  margin-top: 16px;
+  font-weight: 300;
+  text-transform: uppercase;
+}
+
+.sec-lead {
+  font-size: 17px;
+  line-height: 2.3;
+  color: var(--ink-soft);
+  max-width: 720px;
+  margin-bottom: 72px;
+}
+
+/* ============ SECTION 02 PROBLEM ============ */
+.problem {
+  background: var(--paper);
+  position: relative;
+}
+
+.problem::before {
+  content: '';
+  position: absolute;
+  top: 80px; right: 60px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 320px;
+  color: var(--cream);
+  font-weight: 300;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.problem .container { position: relative; z-index: 1; }
+
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  margin-top: 72px;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.risk-card {
+  padding: 56px 52px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+  transition: background 0.5s;
+  position: relative;
+}
+
+.risk-card:hover {
+  background: var(--ivory);
+}
+
+.risk-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold);
+  transition: width 0.6s;
+}
+
+.risk-card:hover::before { width: 100%; }
+
+.risk-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  margin-bottom: 24px;
+}
+
+.risk-card h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 24px;
+  color: var(--navy-deep);
+  margin-bottom: 24px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.risk-card p {
+  font-size: 15px;
+  line-height: 2.1;
+  color: var(--ink-soft);
+}
+
+.risk-link {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--gold-dark);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 4px;
+  transition: color 0.3s;
+}
+
+.risk-link:hover { color: var(--navy); }
+
+/* ============ SECTION 03 APPROACH ============ */
+.approach {
+  background: var(--navy-deep);
+  color: var(--ivory);
+  position: relative;
+  overflow: hidden;
+}
+
+.approach::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+}
+
+.approach .sec-title { color: var(--ivory); }
+.approach .sec-label { color: var(--gold-light); }
+.approach .sec-lead { color: rgba(248, 244, 237, 0.82); }
+
+.layer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 96px;
+  position: relative;
+}
+
+.layer-item {
+  display: grid;
+  grid-template-columns: 200px 1fr 80px;
+  gap: 48px;
+  padding: 56px 0;
+  border-bottom: 1px solid rgba(184, 149, 106, 0.2);
+  align-items: center;
+  position: relative;
+  transition: padding 0.4s;
+}
+
+.layer-item:hover {
+  padding-left: 16px;
+}
+
+.layer-item:last-child { border-bottom: none; }
+
+.layer-num {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.layer-num-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 88px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.layer-num-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+.layer-content h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  letter-spacing: 0.04em;
+}
+
+.layer-content h3 span {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold-light);
+  font-weight: 400;
+  margin-left: 12px;
+  font-size: 0.7em;
+}
+
+.layer-content p {
+  font-size: 16px;
+  line-height: 2.1;
+  color: rgba(248, 244, 237, 0.78);
+  max-width: 580px;
+}
+
+.layer-arrow {
+  text-align: right;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 28px;
+  transition: transform 0.4s;
+}
+
+.layer-item:hover .layer-arrow {
+  transform: translateX(8px);
+}
+
+/* ============ SECTION 04 STRATEGIES ============ */
+.strategies {
+  background: var(--ivory);
+  position: relative;
+}
+
+.strategies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  margin-top: 72px;
+  background: var(--line-strong);
+  border: 1px solid var(--line-strong);
+}
+
+.strategy-card {
+  background: var(--ivory);
+  padding: 64px 56px;
+  position: relative;
+  transition: background 0.5s;
+}
+
+.strategy-card:hover { background: var(--paper); }
+
+.strategy-mark {
+  display: inline-block;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.strategy-card h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  color: var(--navy-deep);
+  margin-bottom: 8px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.strategy-card .en {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold-dark);
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  margin-bottom: 32px;
+}
+
+.strategy-card p {
+  font-size: 15px;
+  line-height: 2.1;
+  color: var(--ink-soft);
+}
+
+/* ============ SECTION 05 SOLUTIONS ============ */
+.solutions {
+  background: var(--paper);
+}
+
+.solution-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 72px;
+}
+
+.solution-item {
+  display: grid;
+  grid-template-columns: 80px 1fr 200px;
+  gap: 48px;
+  padding: 48px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  transition: padding 0.4s, background 0.4s;
+}
+
+.solution-item:last-child { border-bottom: 1px solid var(--line); }
+
+.solution-item:hover {
+  padding-left: 16px;
+  background: linear-gradient(90deg, rgba(184, 149, 106, 0.05) 0%, transparent 100%);
+}
+
+.solution-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 32px;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+.solution-content h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 24px;
+  color: var(--navy-deep);
+  margin-bottom: 8px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.solution-tag {
+  display: inline-block;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold-dark);
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 2px;
+}
+
+.solution-content p {
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+
+.solution-arrow {
+  text-align: right;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 28px;
+  transition: transform 0.4s;
+}
+
+.solution-item:hover .solution-arrow {
+  transform: translateX(12px);
+}
+
+/* ============ SECTION 06 PHILOSOPHY ============ */
+.philosophy {
+  background: var(--navy-deep);
+  color: var(--ivory);
+  position: relative;
+}
+
+.philosophy::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+}
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 96px;
+  align-items: center;
+}
+
+.philosophy-visual {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border: 1px solid rgba(184, 149, 106, 0.3);
+}
+
+.philosophy-visual::before {
+  content: '';
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(184, 149, 106, 0.5);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.philosophy-visual-inner {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, var(--navy-light) 0%, var(--navy-deep) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-light);
+  position: relative;
+}
+
+.philosophy-visual-inner svg {
+  width: 60%;
+  opacity: 0.85;
+}
+
+.philosophy-quote {
+  position: absolute;
+  bottom: 32px; left: 32px;
+  right: 32px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--gold-light);
+  letter-spacing: 0.2em;
+  z-index: 3;
+}
+
+.philosophy-content .sec-title { color: var(--ivory); }
+.philosophy-content .sec-label { color: var(--gold-light); }
+
+.philosophy-content p {
+  font-size: 16px;
+  line-height: 2.2;
+  color: rgba(248, 244, 237, 0.82);
+  margin-bottom: 28px;
+}
+
+.philosophy-credo {
+  margin-top: 48px;
+  padding: 32px 36px;
+  border-left: 2px solid var(--gold);
+  background: rgba(184, 149, 106, 0.06);
+}
+
+.philosophy-credo-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  margin-bottom: 12px;
+  display: block;
+  text-transform: uppercase;
+}
+
+.philosophy-credo p {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 19px;
+  color: var(--ivory);
+  line-height: 2;
+  margin: 0;
+}
+
+/* ============ SECTION 07 INSIGHTS ============ */
+.insights { background: var(--paper); }
+
+.insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 72px;
+}
+
+.insight-card {
+  background: var(--ivory);
+  padding: 36px 32px 40px;
+  border: 1px solid var(--line);
+  transition: all 0.5s;
+  position: relative;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+}
+
+.insight-card::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px; right: -1px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s;
+}
+
+.insight-card:hover::before { transform: scaleX(1); }
+.insight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(10, 30, 56, 0.08);
+}
+
+.insight-date {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold-dark);
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  margin-bottom: 16px;
+}
+
+.insight-card h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 19px;
+  color: var(--navy-deep);
+  font-weight: 600;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  letter-spacing: 0.02em;
+  flex: 1;
+}
+
+.insight-card p {
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--ink-light);
+  margin-bottom: 24px;
+}
+
+.insight-more {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 13px;
+  letter-spacing: 0.2em;
+}
+
+.insights-cta {
+  text-align: center;
+  margin-top: 64px;
+}
+
+/* ============ SECTION 08 CONSULTATION ============ */
+.consultation {
+  background: var(--navy-deep);
+  color: var(--ivory);
+  position: relative;
+  overflow: hidden;
+}
+
+.consultation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(184, 149, 106, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(184, 149, 106, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.consultation .container { position: relative; z-index: 1; }
+.consultation .sec-title { color: var(--ivory); }
+.consultation .sec-label { color: var(--gold-light); }
+
+.consultation-content {
+  max-width: 760px;
+}
+
+.consultation-content p {
+  font-size: 16px;
+  line-height: 2.2;
+  color: rgba(248, 244, 237, 0.82);
+  margin-bottom: 24px;
+}
+
+.prep-list {
+  margin: 56px 0;
+  padding: 36px 40px;
+  border: 1px solid rgba(184, 149, 106, 0.25);
+  background: rgba(184, 149, 106, 0.04);
+}
+
+.prep-list-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold-light);
+  font-size: 13px;
+  letter-spacing: 0.3em;
+  margin-bottom: 20px;
+  display: block;
+  text-transform: uppercase;
+}
+
+.prep-list ul {
+  list-style: none;
+}
+
+.prep-list li {
+  padding: 10px 0 10px 24px;
+  font-size: 15px;
+  line-height: 1.9;
+  color: rgba(248, 244, 237, 0.85);
+  position: relative;
+}
+
+.prep-list li::before {
+  content: '◇';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+  font-size: 12px;
+}
+
+.privacy-note {
+  font-size: 13px;
+  color: rgba(248, 244, 237, 0.6);
+  font-style: italic;
+  margin-top: 32px;
+  font-family: 'Shippori Mincho', serif;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  margin-top: 56px;
+  flex-wrap: wrap;
+}
+
+.cta-btn {
+  flex: 1;
+  min-width: 220px;
+  padding: 22px 36px;
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 0.2em;
+  text-decoration: none;
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  background: transparent;
+  transition: all 0.4s;
+  font-family: 'Shippori Mincho', serif;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: translateY(100%);
+  transition: transform 0.5s ease;
+  z-index: 0;
+}
+
+.cta-btn:hover::before { transform: translateY(0); }
+
+.cta-btn span {
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s;
+}
+
+.cta-btn:hover span { color: var(--ivory); }
+
+.cta-btn.primary {
+  background: var(--gold);
+  color: var(--ivory);
+}
+
+.cta-btn.primary::before {
+  background: var(--gold-dark);
+}
+
+/* ============ FOOTER ============ */
+footer {
+  background: #050f1d;
+  color: rgba(248, 244, 237, 0.7);
+  padding: 96px 0 48px;
+  border-top: 1px solid rgba(184, 149, 106, 0.15);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+  gap: 56px;
+  margin-bottom: 80px;
+}
+
+.footer-brand .logo {
+  margin-bottom: 28px;
+}
+
+.footer-brand p {
+  font-size: 13px;
+  line-height: 2;
+  color: rgba(248, 244, 237, 0.5);
+}
+
+.footer-col h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--gold);
+  font-size: 14px;
+  letter-spacing: 0.25em;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(184, 149, 106, 0.2);
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 14px;
+}
+
+.footer-col a {
+  color: rgba(248, 244, 237, 0.65);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+}
+
+.footer-col a:hover { color: var(--gold-light); }
+
+.footer-bottom {
+  padding-top: 32px;
+  border-top: 1px solid rgba(184, 149, 106, 0.15);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-bottom p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: rgba(248, 244, 237, 0.4);
+}
+
+.footer-disclaimer {
+  font-size: 11px;
+  color: rgba(248, 244, 237, 0.4);
+  line-height: 1.8;
+  margin-top: 24px;
+  max-width: 900px;
+}
+
+/* ============ SCROLL REVEAL ============ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s, transform 1s;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 980px) {
+  .container, .container-narrow { padding: 0 28px; }
+  .nav-links { display: none; }
+  section { padding: 96px 0; }
+
+  .hero-meta { flex-wrap: wrap; gap: 28px; }
+
+  .risk-grid, .strategies-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .layer-item {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .layer-num-big { font-size: 64px; }
+  .layer-arrow { display: none; }
+
+  .solution-item {
+    grid-template-columns: 60px 1fr;
+    gap: 20px;
+  }
+  .solution-arrow { display: none; }
+
+  .philosophy-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .insights-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+
+  .cta-buttons { flex-direction: column; }
+  .cta-btn { width: 100%; }
+
+  .problem::before { font-size: 180px; right: 20px; }
+}
+
+/* DEMO BANNER (本番では削除) */
+.demo-banner {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  background: var(--navy-deep);
+  color: var(--gold-light);
+  padding: 12px 20px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  z-index: 1000;
+  border: 1px solid var(--gold);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="container">
+    <nav class="nav-wrap">
+      <a href="#" class="logo">
+        Asu<span class="plus">Plus</span>
+        <span class="logo-tag">Financial Planning</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#problem">思想</a></li>
+        <li><a href="#strategies">戦略</a></li>
+        <li><a href="#solutions">ソリューション</a></li>
+        <li><a href="#philosophy">事務所</a></li>
+        <li><a href="#insights">知見</a></li>
+      </ul>
+      <a href="#consultation" class="nav-cta">CONSULTATION</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-bg">
+    <svg viewBox="0 0 680 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow"><feGaussianBlur stdDeviation="0.6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g stroke="#B8956A" stroke-width="0.35" opacity="0.22" fill="none">
+        <line x1="40" y1="80" x2="640" y2="80"/><line x1="40" y1="140" x2="640" y2="140"/><line x1="40" y1="200" x2="640" y2="200"/><line x1="40" y1="260" x2="640" y2="260"/><line x1="40" y1="320" x2="640" y2="320"/><line x1="40" y1="380" x2="640" y2="380"/>
+        <line x1="100" y1="60" x2="100" y2="390"/><line x1="180" y1="60" x2="180" y2="390"/><line x1="260" y1="60" x2="260" y2="390"/><line x1="340" y1="60" x2="340" y2="390"/><line x1="420" y1="60" x2="420" y2="390"/><line x1="500" y1="60" x2="500" y2="390"/><line x1="580" y1="60" x2="580" y2="390"/>
+      </g>
+      <line x1="40" y1="210" x2="640" y2="210" stroke="#B8956A" stroke-width="0.7" opacity="0.5" stroke-dasharray="4 4"/>
+      <g fill="none" stroke="#B8956A" stroke-width="1.4" filter="url(#glow)">
+        <path d="M 90 130 Q 95 115 115 118 L 135 120 Q 148 125 155 138 L 160 155 Q 163 170 158 178 L 150 182 Q 140 180 132 175 L 125 168 Q 115 162 108 155 L 100 145 Z"/>
+        <path d="M 145 195 Q 155 185 172 188 Q 185 195 188 210 L 185 225 Q 175 238 160 245 L 148 255 Q 138 262 128 258 L 118 248 Q 112 235 116 222 L 125 208 Z"/>
+        <path d="M 300 115 Q 285 105 275 115 L 268 128 Q 262 140 270 152 L 285 155 Q 305 152 320 148 L 340 142 Q 355 138 365 128 L 370 118 Q 368 108 358 105 Z"/>
+        <path d="M 340 165 Q 350 160 365 165 L 375 175 Q 378 188 372 200 L 360 215 Q 350 225 345 240 Q 348 255 352 268 L 345 275 Q 338 268 335 255 L 332 240 Q 328 225 328 210 L 330 195 Q 332 180 336 170 Z"/>
+        <path d="M 410 130 Q 425 120 445 125 L 470 130 Q 500 135 525 145 L 555 155 Q 580 165 595 180 L 605 195 Q 608 208 600 215 L 580 218 Q 555 215 530 212 L 505 208 Q 480 205 460 200 L 440 195 Q 420 188 412 178 L 408 160 Z"/>
+        <path d="M 510 225 Q 525 220 540 228 L 550 240 Q 555 255 550 268 L 540 275 Q 525 272 515 262 L 508 248 Z"/>
+        <path d="M 495 290 Q 510 285 525 290 L 540 300 Q 545 312 538 322 L 522 328 Q 505 325 495 315 L 490 302 Z"/>
+        <path d="M 270 200 Q 280 195 295 198 L 310 205 Q 320 215 318 230 L 310 245 Q 295 255 280 252 L 268 245 Q 260 235 262 220 Z"/>
+      </g>
+      <g fill="#D4B896" filter="url(#glow)">
+        <circle cx="140" cy="158" r="2.6"/><circle cx="320" cy="145" r="2.6"/><circle cx="470" cy="160" r="2.6"/><circle cx="545" cy="175" r="2.6"/><circle cx="525" cy="245" r="2.6"/><circle cx="515" cy="305" r="2.6"/>
+      </g>
+      <g stroke="#B8956A" stroke-width="0.5" opacity="0.5" fill="none">
+        <path d="M 140 158 Q 230 120 320 145"/><path d="M 320 145 Q 395 130 470 160"/><path d="M 470 160 Q 505 165 545 175"/><path d="M 545 175 Q 540 210 525 245"/><path d="M 525 245 Q 518 275 515 305"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-label">For those who think long</div>
+      <h1>
+        <span class="line">資産に、</span>
+        <span class="line"><span class="accent">国境</span>という防波堤を。</span>
+      </h1>
+      <p class="hero-sub">
+        単一通貨・単一法域・単一制度——<br>
+        日本で完結する資産運用には、見過ごされがちな構造リスクが潜んでいます。<br>
+        通貨・法域・時間を分散させる。それは、世界の富裕層が数世代にわたり実践してきた、資産防衛の原点です。
+      </p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          For Wealth Above
+          <strong>¥10,000,000+</strong>
+        </div>
+        <div class="hero-meta-item">
+          Strategy First
+          <strong>Why → What → How</strong>
+        </div>
+        <div class="hero-meta-item">
+          Established Approach
+          <strong>Long-Term Trust</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">SCROLL</div>
+</section>
+
+<!-- ===== SECTION 02 PROBLEM ===== -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label">Section 02 <span class="sec-num">— Problem</span></div>
+      <h2 class="sec-title">
+        日本という、ひとつの籠に、<br>
+        すべての卵を盛っていませんか。
+        <span class="en-sub">All Eggs in One Basket</span>
+      </h2>
+      <p class="sec-lead">
+        日本という国に資産が集中している状態には、私たちが普段意識しない構造的リスクが潜んでいます。財政、通貨、歴史、税制——。以下はその輪郭です。各リスクの詳細な分析は「資産防衛という思想」のページに収めています。
+      </p>
+    </div>
+
+    <div class="risk-grid reveal">
+      <div class="risk-card">
+        <div class="risk-num">RISK Ⅰ</div>
+        <h3>積み上がる国家債務</h3>
+        <p>日本の政府債務はGDP比で先進国最悪の水準。調整にはいずれ何かを手放す必要があります。</p>
+        <a href="#" class="risk-link">→ 資産防衛という思想で詳しく</a>
+      </div>
+      <div class="risk-card">
+        <div class="risk-num">RISK Ⅱ</div>
+        <h3>円の実質価値の長期低下</h3>
+        <p>円の実質実効為替レートは1970年代水準に回帰。円の購買力は長期で下がり続けています。</p>
+        <a href="#" class="risk-link">→ 資産防衛という思想で詳しく</a>
+      </div>
+      <div class="risk-card">
+        <div class="risk-num">RISK Ⅲ</div>
+        <h3>預金封鎖・新円切替の記憶</h3>
+        <p>1946年、預金封鎖・財産税（最高90%）は実際に行われた歴史です。遠い過去の話ではありません。</p>
+        <a href="#" class="risk-link">→ 資産防衛という思想で詳しく</a>
+      </div>
+      <div class="risk-card">
+        <div class="risk-num">RISK Ⅳ</div>
+        <h3>世界最高水準の相続・贈与税</h3>
+        <p>相続税最高55%。先進国で突出した税率です。承継の設計は国際視点で考える時代です。</p>
+        <a href="#" class="risk-link">→ 資産防衛という思想で詳しく</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 03 APPROACH ===== -->
+<section class="approach">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label">Section 03 <span class="sec-num">— Our Approach</span></div>
+      <h2 class="sec-title">
+        思想から、戦略へ。<br>
+        戦略から、手段へ。
+        <span class="en-sub">From Philosophy to Action</span>
+      </h2>
+      <p class="sec-lead">
+        AsuPlusは、個別の金融商品を売ることを目的としていません。私たちの提案は、まず「なぜ今、資産防衛が必要か」という思想から始まります。次に「どのような分散戦略をとるべきか」という戦略論を組み立てます。個別の商品・手段は、最後に位置づけます。
+      </p>
+    </div>
+
+    <div class="layer-stack reveal">
+      <div class="layer-item">
+        <div class="layer-num">
+          <div class="layer-num-big">Ⅰ</div>
+          <div class="layer-num-label">Why</div>
+        </div>
+        <div class="layer-content">
+          <h3>思想 <span>The Philosophy</span></h3>
+          <p>日本固有の構造リスクを直視し、資産防衛の必要性を理解する。</p>
+        </div>
+        <div class="layer-arrow">→</div>
+      </div>
+      <div class="layer-item">
+        <div class="layer-num">
+          <div class="layer-num-big">Ⅱ</div>
+          <div class="layer-num-label">What</div>
+        </div>
+        <div class="layer-content">
+          <h3>戦略 <span>The Strategy</span></h3>
+          <p>通貨・法域・時間・世代——4つの軸で資産を分散させる設計原則。</p>
+        </div>
+        <div class="layer-arrow">→</div>
+      </div>
+      <div class="layer-item">
+        <div class="layer-num">
+          <div class="layer-num-big">Ⅲ</div>
+          <div class="layer-num-label">How</div>
+        </div>
+        <div class="layer-content">
+          <h3>手段 <span>The Solution</span></h3>
+          <p>戦略を実行するための具体的ソリューション。海外銀行口座、長期積立投資、その他。</p>
+        </div>
+        <div class="layer-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 04 STRATEGIES ===== -->
+<section class="strategies" id="strategies">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label">Section 04 <span class="sec-num">— Strategies</span></div>
+      <h2 class="sec-title">
+        資産は、<br>
+        4つの軸で分散する。
+        <span class="en-sub">Four Axes of Diversification</span>
+      </h2>
+      <p class="sec-lead">
+        分散戦略は4つの軸で構成されます。それぞれの戦略がどのような手段で実行されるかは次のセクションでご案内します。戦略そのもののより深い議論は「4つの分散戦略」のページに収めています。
+      </p>
+    </div>
+
+    <div class="strategies-grid reveal">
+      <div class="strategy-card">
+        <div class="strategy-mark">— Ⅰ</div>
+        <h3>通貨分散</h3>
+        <span class="en">Currency Diversification</span>
+        <p>円を主、他通貨を従ではなく、複数の通貨を横並びに保有する発想。円建ての視界の外に、もう一つの評価軸を持つことの意味があります。</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-mark">— Ⅱ</div>
+        <h3>法域分散</h3>
+        <span class="en">Jurisdictional Diversification</span>
+        <p>資産が置かれている国の司法・税制・規制そのものを分散させる発想。一国の制度変更という最も動かしがたいリスクに対する、本質的な対抗策となります。</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-mark">— Ⅲ</div>
+        <h3>時間分散</h3>
+        <span class="en">Time Diversification</span>
+        <p>市場のタイミングを読むのではなく、時間軸そのものを分散する発想。短期の価格変動を平準化し、長期的な資産成長に結びつけます。</p>
+      </div>
+      <div class="strategy-card">
+        <div class="strategy-mark">— Ⅳ</div>
+        <h3>世代分散</h3>
+        <span class="en">Generational Diversification</span>
+        <p>ご自身の代だけでなく、次世代・次々世代を見据えた資産の設計。承継の仕組みと国際的な配置を組み合わせる発想です。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 05 SOLUTIONS ===== -->
+<section class="solutions" id="solutions">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label">Section 05 <span class="sec-num">— Solutions</span></div>
+      <h2 class="sec-title">
+        戦略を、かたちにする。
+        <span class="en-sub">Putting Strategy into Form</span>
+      </h2>
+      <p class="sec-lead">
+        分散戦略を実行するための具体的なソリューションを、お客様の資産規模・ライフステージに応じてご提案します。以下はその代表例です。
+      </p>
+    </div>
+
+    <div class="solution-list reveal">
+      <a href="#" class="solution-item">
+        <div class="solution-num">01</div>
+        <div class="solution-content">
+          <span class="solution-tag">Currency × Jurisdictional</span>
+          <h3>海外銀行口座</h3>
+          <p>厳選した一行（Asian Bank & Capital Trust）のご紹介。米ドル建てで、日本に居ながら開設可能な口座。</p>
+        </div>
+        <div class="solution-arrow">→</div>
+      </a>
+      <a href="#" class="solution-item">
+        <div class="solution-num">02</div>
+        <div class="solution-content">
+          <span class="solution-tag">Time</span>
+          <h3>長期積立投資</h3>
+          <p>世界経済の長期成長を取り込む、時間を味方につけた積立型の資産形成。</p>
+        </div>
+        <div class="solution-arrow">→</div>
+      </a>
+      <a href="#" class="solution-item">
+        <div class="solution-num">03</div>
+        <div class="solution-content">
+          <span class="solution-tag">Generational × Tax</span>
+          <h3>その他のソリューション</h3>
+          <p>承継・節税・オフショア保険商品など、お客様の個別事情に応じた最適な組み合わせをご提案します。</p>
+        </div>
+        <div class="solution-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 06 PHILOSOPHY ===== -->
+<section class="philosophy" id="philosophy">
+  <div class="container">
+    <div class="philosophy-grid reveal">
+      <div class="philosophy-visual">
+        <div class="philosophy-visual-inner">
+          <svg viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#D4B896" stroke-width="0.8" opacity="0.7">
+              <circle cx="100" cy="80" r="35"/>
+              <circle cx="100" cy="80" r="50" opacity="0.4"/>
+              <circle cx="100" cy="80" r="65" opacity="0.2"/>
+              <line x1="100" y1="120" x2="100" y2="200"/>
+              <line x1="100" y1="200" x2="60" y2="240"/>
+              <line x1="100" y1="200" x2="140" y2="240"/>
+              <line x1="100" y1="160" x2="70" y2="180"/>
+              <line x1="100" y1="160" x2="130" y2="180"/>
+              <circle cx="100" cy="80" r="2" fill="#D4B896"/>
+            </g>
+          </svg>
+          <div class="philosophy-quote">— A long view, taken patiently.</div>
+        </div>
+      </div>
+      <div class="philosophy-content">
+        <div class="sec-label">Section 06 <span class="sec-num">— Philosophy</span></div>
+        <h2 class="sec-title" style="font-size: clamp(28px, 3.5vw, 44px);">
+          一人ひとりに、<br>
+          十分な時間を。
+          <span class="en-sub">Time Spent Wisely</span>
+        </h2>
+        <p>AsuPlusは、少人数制のファイナンシャルプランナー事務所です。多くのお客様を短時間でさばくのではなく、お一人おひとりのご事情を丁寧に伺い、長期にわたる関係を築くことを信条としています。</p>
+        <p>私たち自身が実践し、成果を確認できている方法のみをご提案いたします。営業ノルマのためのご提案は、一切いたしません。</p>
+        <p>資産防衛は、短距離走ではなく、何世代にもわたる長距離走です。だからこそ、派手さよりも確かさを、速さよりも一貫性を、私たちは選びます。</p>
+
+        <div class="philosophy-credo">
+          <span class="philosophy-credo-label">Our Credo</span>
+          <p>資産運用を通じて、<br>資産が殖える喜びと、豊かな明日を提供します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 07 INSIGHTS ===== -->
+<section class="insights" id="insights">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-label">Section 07 <span class="sec-num">— Insights</span></div>
+      <h2 class="sec-title">
+        さらに深く、知る。
+        <span class="en-sub">Articles & Essays</span>
+      </h2>
+      <p class="sec-lead">
+        日本の財政、国際金融、資産防衛の実務について、私たちの視点で綴った記事を随時更新しています。
+      </p>
+    </div>
+
+    <div class="insights-grid reveal">
+      <a href="#" class="insight-card">
+        <div class="insight-date">— 2026.03.31</div>
+        <h3>国の借金は限界目前？資産家が日本から資産を分散させる本当の理由</h3>
+        <p>政府債務残高がGDP比で世界最悪水準にある日本。資産家たちが静かに進めている資産分散の論理を整理します。</p>
+        <span class="insight-more">Read more →</span>
+      </a>
+      <a href="#" class="insight-card">
+        <div class="insight-date">— 2026.03.27</div>
+        <h3>財政破綻は他人事ではない｜その時あなたの資産に起きる変化と今できる備え</h3>
+        <p>1946年の預金封鎖から学ぶ、現代の私たちが取れる現実的な備えとは。歴史的事例を踏まえた具体的考察。</p>
+        <span class="insight-more">Read more →</span>
+      </a>
+      <a href="#" class="insight-card">
+        <div class="insight-date">— 2026.03.18</div>
+        <h3>世代を超えて資産を残す｜国際視点で考える承継の設計</h3>
+        <p>相続税最高55%という日本の現実に対し、世代を超えた資産の維持を可能にする承継戦略を考えます。</p>
+        <span class="insight-more">Read more →</span>
+      </a>
+    </div>
+
+    <div class="insights-cta">
+      <a href="#" class="nav-cta" style="color: var(--gold-dark); border-color: var(--gold-dark);">VIEW ALL ARTICLES</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION 08 CONSULTATION ===== -->
+<section class="consultation" id="consultation">
+  <div class="container">
+    <div class="consultation-content reveal">
+      <div class="sec-label">Section 08 <span class="sec-num">— Consultation</span></div>
+      <h2 class="sec-title">
+        対話から、<br>
+        はじめましょう。
+        <span class="en-sub">Begin with a Conversation</span>
+      </h2>
+      <p>資産防衛の設計は、お客様ごとに大きく異なります。ご家族構成、資産規模、ご職業、将来のご計画——これらを丁寧にお伺いしたうえで、本当に意味のあるご提案だけを差し上げます。</p>
+      <p>初回のご相談は無料にて承っております。対面、Zoom、お電話のいずれの形式にも対応いたします。お時間は60〜90分ほどを目安にお考えください。</p>
+
+      <div class="prep-list">
+        <span class="prep-list-label">Before Your Visit ／ ご準備いただくと良い情報</span>
+        <ul>
+          <li>現在の金融資産のおおまかな構成（円預金、外貨、株式、投資信託等の割合）</li>
+          <li>ご家族構成、今後のライフプランの概要</li>
+          <li>海外銀行口座・国際分散投資について、特にご関心の強い論点</li>
+          <li>現在お付き合いのある金融機関・税理士がいらっしゃる場合はその概要</li>
+        </ul>
+      </div>
+
+      <p class="privacy-note">※ お伺いした内容は、一切第三者に共有されません。執拗な営業のご連絡をすることはございません。<br>※ ご準備事項はあくまで目安です。お手ぶらでお越しいただいても構いません。</p>
+
+      <div class="cta-buttons">
+        <a href="#" class="cta-btn primary"><span>個別コンサルテーション予約</span></a>
+        <a href="#" class="cta-btn"><span>メールでお問い合わせ</span></a>
+        <a href="#" class="cta-btn"><span>お電話でお問い合わせ</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          Asu<span class="plus">Plus</span>
+          <span class="logo-tag">FP</span>
+        </a>
+        <p>
+          AsuPlus<br>
+          ファイナンシャルプランナー事務所<br><br>
+          〒（貴社にて記載）<br>
+          TEL（貴社にて記載）<br>
+          info@aspls.jp
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Philosophy</h4>
+        <ul>
+          <li><a href="#">資産防衛という思想</a></li>
+          <li><a href="#">4つの分散戦略</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="#">海外銀行口座</a></li>
+          <li><a href="#">長期投資・積立</a></li>
+          <li><a href="#">その他のソリューション</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">AsuPlusについて</a></li>
+          <li><a href="#">代表者プロフィール</a></li>
+          <li><a href="#">運営会社情報</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#">個別コンサルテーション</a></li>
+          <li><a href="#">知見・ブログ</a></li>
+          <li><a href="#">よくあるご質問</a></li>
+          <li><a href="#">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer-disclaimer">
+      ※ 本サイトは情報提供を目的としており、特定の金融商品の勧誘を行うものではありません。具体的な商品選定・購入にあたっては、個別コンサルテーションにて十分なご説明のうえ、お客様ご自身のご判断でお決めいただきます。<br>
+      ※ 為替・金利・税制等に関する情報は、執筆時点の内容であり、変更される可能性があります。最新情報は各公的機関の発表をご確認ください。
+    </p>
+
+    <div class="footer-bottom">
+      <p>© AsuPlus Financial Planning Office. All rights reserved.</p>
+      <p>Established with quiet conviction.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-banner">DEMO PREVIEW</div>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Header scroll behavior
+  let lastScroll = 0;
+  const header = document.querySelector('header');
+  window.addEventListener('scroll', () => {
+    const current = window.scrollY;
+    if (current > 80) {
+      header.style.padding = '14px 0';
+    } else {
+      header.style.padding = '22px 0';
+    }
+    lastScroll = current;
+  });
+</script>
+
+</body>
+</html>
